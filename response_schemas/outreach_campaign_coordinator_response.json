@@ -1,0 +1,46 @@
+{
+  "agent_name": "Outreach Campaign Coordinator",
+  "agent_id": "699ee7c0ff3015f83d7a81bc",
+  "description": "Coordinates prospect discovery, enrichment, and email personalization sub-agents; aggregates enriched leads with personalized drafts into a unified campaign for review",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "campaign_prospects": [
+      {
+        "name": "string",
+        "email": "string",
+        "job_title": "string",
+        "company": "string",
+        "company_size": "string",
+        "industry": "string",
+        "location": "string",
+        "company_description": "string",
+        "pain_points": "string",
+        "subject_line": "string",
+        "email_body": "string"
+      }
+    ],
+    "total_prospects": "number",
+    "campaign_summary": "string"
+  },
+  "example_response": {
+    "campaign_prospects": [
+      {
+        "name": "sample string",
+        "email": "sample string",
+        "job_title": "sample string",
+        "company": "sample string",
+        "company_size": "sample string",
+        "industry": "sample string",
+        "location": "sample string",
+        "company_description": "sample string",
+        "pain_points": "sample string",
+        "subject_line": "sample string",
+        "email_body": "sample string"
+      }
+    ],
+    "total_prospects": 0,
+    "campaign_summary": "sample string"
+  }
+}

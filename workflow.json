@@ -1,0 +1,74 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Outreach Campaign Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "699ee7c0ff3015f83d7a81bc",
+        "role": "manager",
+        "managed_agents": [
+          "699ee7a2ff3015f83d7a81a8",
+          "699ee7a3d2c10f41b6ff14e0",
+          "699ee7888c35cfd5b5590cd9"
+        ]
+      },
+      {
+        "id": "prospect_finder",
+        "type": "Agent",
+        "label": "Prospect Finder Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699ee7a2ff3015f83d7a81a8",
+        "role": "sub-agent",
+        "parent_manager": "699ee7c0ff3015f83d7a81bc"
+      },
+      {
+        "id": "lead_enrichment",
+        "type": "Agent",
+        "label": "Lead Enrichment Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699ee7a3d2c10f41b6ff14e0",
+        "role": "sub-agent",
+        "parent_manager": "699ee7c0ff3015f83d7a81bc"
+      },
+      {
+        "id": "email_personalization",
+        "type": "Agent",
+        "label": "Email Personalization Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699ee7888c35cfd5b5590cd9",
+        "role": "sub-agent",
+        "parent_manager": "699ee7c0ff3015f83d7a81bc"
+      },
+      {
+        "id": "email_delivery",
+        "type": "Agent",
+        "label": "Email Delivery Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699ee7c1fb33c8866e14f1e1",
+        "role": "independent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "prospect_finder" },
+      { "source": "manager_agent", "target": "lead_enrichment" },
+      { "source": "manager_agent", "target": "email_personalization" },
+      { "source": "manager_agent", "target": "email_delivery" },
+      { "source": "email_delivery", "target": "output_node" }
+    ]
+  }
+}

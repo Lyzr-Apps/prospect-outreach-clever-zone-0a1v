@@ -1,0 +1,36 @@
+{
+  "agent_name": "Email Delivery Agent",
+  "agent_id": "699ee7c1fb33c8866e14f1e1",
+  "description": "Sends user-approved personalized outreach emails to selected prospects via Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "delivery_report": [
+      {
+        "recipient_name": "string",
+        "recipient_email": "string",
+        "subject": "string",
+        "status": "string",
+        "error": "string"
+      }
+    ],
+    "total_sent": "number",
+    "total_failed": "number",
+    "summary": "string"
+  },
+  "example_response": {
+    "delivery_report": [
+      {
+        "recipient_name": "sample string",
+        "recipient_email": "sample string",
+        "subject": "sample string",
+        "status": "sample string",
+        "error": "sample string"
+      }
+    ],
+    "total_sent": 0,
+    "total_failed": 0,
+    "summary": "sample string"
+  }
+}

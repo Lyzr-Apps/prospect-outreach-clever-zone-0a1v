@@ -1,0 +1,75 @@
+{
+  "app_name": "ProspectFlow",
+  "description": "AI-Powered Prospecting & Outreach Engine",
+  "pattern": "hybrid_manager_subagent_plus_independent",
+  "agents": {
+    "prospect_finder": {
+      "agent_id": "699ee7a2ff3015f83d7a81a8",
+      "name": "Prospect Finder Agent",
+      "role": "sub-agent",
+      "parent_manager": "699ee7c0ff3015f83d7a81bc",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "tools": ["APOLLO_PEOPLE_SEARCH", "APOLLO_ORGANIZATION_SEARCH"],
+      "response_schema_file": "response_schemas/prospect_finder_agent_response.json"
+    },
+    "lead_enrichment": {
+      "agent_id": "699ee7a3d2c10f41b6ff14e0",
+      "name": "Lead Enrichment Agent",
+      "role": "sub-agent",
+      "parent_manager": "699ee7c0ff3015f83d7a81bc",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "tools": ["APOLLO_PEOPLE_ENRICHMENT", "APOLLO_ORGANIZATION_ENRICHMENT"],
+      "response_schema_file": "response_schemas/lead_enrichment_agent_response.json"
+    },
+    "email_personalization": {
+      "agent_id": "699ee7888c35cfd5b5590cd9",
+      "name": "Email Personalization Agent",
+      "role": "sub-agent",
+      "parent_manager": "699ee7c0ff3015f83d7a81bc",
+      "model": "gpt-4.1",
+      "temperature": 0.75,
+      "tools": [],
+      "response_schema_file": "response_schemas/email_personalization_agent_response.json"
+    },
+    "outreach_campaign_coordinator": {
+      "agent_id": "699ee7c0ff3015f83d7a81bc",
+      "name": "Outreach Campaign Coordinator",
+      "role": "manager",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "tools": [],
+      "managed_agents": [
+        "699ee7a2ff3015f83d7a81a8",
+        "699ee7a3d2c10f41b6ff14e0",
+        "699ee7888c35cfd5b5590cd9"
+      ],
+      "response_schema_file": "response_schemas/outreach_campaign_coordinator_response.json"
+    },
+    "email_delivery": {
+      "agent_id": "699ee7c1fb33c8866e14f1e1",
+      "name": "Email Delivery Agent",
+      "role": "independent",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "response_schema_file": "response_schemas/email_delivery_agent_response.json"
+    }
+  },
+  "composio_tools": {
+    "apollo": {
+      "actions": [
+        "APOLLO_PEOPLE_SEARCH",
+        "APOLLO_ORGANIZATION_SEARCH",
+        "APOLLO_PEOPLE_ENRICHMENT",
+        "APOLLO_ORGANIZATION_ENRICHMENT"
+      ]
+    },
+    "gmail": {
+      "actions": [
+        "GMAIL_SEND_EMAIL"
+      ]
+    }
+  }
+}
